@@ -245,6 +245,12 @@
     .nav-links { display: flex; gap: 2rem; list-style: none; }
     .nav-links a { font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem; font-weight: 300; letter-spacing: 0.25em; text-transform: uppercase; color: var(--cream); text-decoration: none; opacity: 0.7; transition: opacity 0.3s, color 0.3s; }
     .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-wwu { font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dark); background: var(--gold); padding: 0.6rem 1rem; border-radius: 2px; text-decoration: none; white-space: nowrap; transition: background 0.3s; }
+    .nav-wwu:hover { background: var(--gold-light); }
+    @media (max-width: 1440px) { .nav-links { gap: 1.25rem; } .nav-links a { letter-spacing: 0.18em; } }
+    @media (max-width: 1180px) { .nav-links { gap: 0.9rem; } .nav-links a { letter-spacing: 0.1em; } }
+    @media (max-width: 1000px) { .nav-links { display: none; } }
+    .nav-links a { white-space: nowrap; }
     .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; padding: 8rem 2rem 4rem; overflow: hidden; }
     .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(214,51,132,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 30% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 60%); }
     .hero-eyebrow { font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem; font-weight: 100; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 1s ease forwards 0.3s; }
@@ -620,6 +626,7 @@
       <li><a href="#list">The List</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <a href="work-with-us.html" class="nav-wwu">Work With Us</a>
   </nav>
 
   <section class="hero">
@@ -902,7 +909,7 @@
         </details>
         <details class="faq-item">
           <summary>Can you host a private party or corporate event?</summary>
-          <p>Yes. We take private events, corporate bookings and venue partnerships. <a href="#contact">Get in touch</a> and we&#8217;ll plot something unforgettable for your group.</p>
+          <p>Yes. We take private events, corporate bookings and venue partnerships. <a href="work-with-us.html">Get in touch</a> and we&#8217;ll plot something unforgettable for your group.</p>
         </details>
         <details class="faq-item">
           <summary>How do I hear about new events first?</summary>
@@ -913,7 +920,8 @@
         <span class="section-eyebrow">Private &amp; Corporate Events</span>
         <h3>Host a <em>private or corporate</em> murder mystery</h3>
         <p>Birthdays, holiday parties, team nights or a venue looking for something new: bring the Society to your group and let your guests solve the case.</p>
-        <a href="#contact" class="btn-primary">Plan Your Event &#8594;</a>
+        <a href="work-with-us.html#private" class="btn-primary">Plan Your Event &#8594;</a>
+        <a href="work-with-us.html#corporate" class="btn-outline" style="margin:0.6rem 0 0 0.6rem;">Corporate &amp; Venues</a>
       </div>
     </div>
   </section>
@@ -949,8 +957,11 @@
       <span class="section-eyebrow">Get In Touch</span>
       <h2 class="section-title" style="margin-bottom:1rem;">Ready to <em>Solve</em> Something?</h2>
       <div class="gold-rule" style="margin:1.5rem auto;"></div>
-      <p>Private events, corporate bookings, venue partnerships &#8212; the Society is always open to a new case. Reach out and let's plot something unforgettable.</p>
-      <a href="mailto:sleuthsocietycompany@gmail.com" class="btn-primary">Open a Case &#8594;</a>
+      <p>Private events, corporate bookings, venue partnerships, licensing or joining the cast &#8212; the Society is always open to a new case. Reach out and let's plot something unforgettable.</p>
+      <div class="hero-cta-group" style="opacity:1;animation:none;">
+        <a href="work-with-us.html" class="btn-primary">Work With Us &#8594;</a>
+        <a href="mailto:sleuthsocietycompany@gmail.com" class="btn-outline">Email Us</a>
+      </div>
       <div class="social-links">
         <a href="https://instagram.com/sleuthsociety" target="_blank">Instagram</a>
         <a href="https://sleuthsocietycompany.etsy.com" target="_blank">Etsy Shop</a>
@@ -961,7 +972,7 @@
   </section>
 
   <footer>
-    <p>&copy; 2026 <strong>Sleuth Society Co.&#8482;</strong> &nbsp;&middot;&nbsp; All Rights Reserved &nbsp;&middot;&nbsp; Inland Empire, CA &nbsp;&middot;&nbsp; Everyone is a suspect. &nbsp;&middot;&nbsp; <a href="events.html">Events &amp; Tickets</a> &nbsp;&middot;&nbsp; <a href="#faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="#list">Join the Case File list</a> &nbsp;&middot;&nbsp; <a href="become-a-licensee.html">Become a Licensee</a></p>
+    <p>&copy; 2026 <strong>Sleuth Society Co.&#8482;</strong> &nbsp;&middot;&nbsp; All Rights Reserved &nbsp;&middot;&nbsp; Inland Empire, CA &nbsp;&middot;&nbsp; Everyone is a suspect. &nbsp;&middot;&nbsp; <a href="events.html">Events &amp; Tickets</a> &nbsp;&middot;&nbsp; <a href="#faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="#list">Join the Case File list</a> &nbsp;&middot;&nbsp; <a href="become-a-licensee.html">Become a Licensee</a> &nbsp;&middot;&nbsp; <a href="work-with-us.html">Work With Us</a></p>
     <p style="margin-top:0.6rem;">Murder mystery dinners in <a href="murder-mystery-dinner-riverside.html">Riverside</a> &nbsp;&middot;&nbsp; <a href="murder-mystery-dinner-temecula.html">Temecula</a> &nbsp;&middot;&nbsp; <a href="murder-mystery-dinner-inland-empire.html">Inland Empire</a> &nbsp;&middot;&nbsp; <a href="murder-mystery-dinner-los-angeles.html">Los Angeles &amp; South Bay</a></p>
   </footer>
 
