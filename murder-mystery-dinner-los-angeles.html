@@ -194,6 +194,9 @@
     .city-cta a { text-decoration: none; }
     .city-links { text-align: center; font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); margin-top: 2rem; }
     .city-links a { color: var(--gold); text-decoration: none; margin: 0 0.4rem; }
+    nav a.nav-home { font-family: var(--sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream); text-decoration: none; opacity: 0.8; }
+    nav a.nav-home:hover { color: var(--gold); opacity: 1; }
+    @media (max-width: 520px) { nav a.nav-home { display: none; } nav { gap: 0.75rem; } }
   </style>
 </head>
 <body>
@@ -201,7 +204,8 @@
   <nav>
     <a class="logo" href="/">Sleuth Society Co.™</a>
     <a class="nav-list" href="/events.html">Events</a>
-    <a class="nav-cta" href="/">&#8592; Home</a>
+    <a class="nav-home" href="/">Home</a>
+    <a class="nav-cta" href="/work-with-us.html">Work With Us</a>
   </nav>
 
   <div class="hero">
@@ -233,15 +237,15 @@
 
     <div class="city-cta">
       <a class="btn-primary" href="/events.html">See Upcoming Events &#8594;</a>
-      <a class="btn-secondary" href="/#private-events">Book a Private Event</a>
-      <a class="btn-secondary" href="mailto:sleuthsocietycompany@gmail.com">Email Us</a>
+      <a class="btn-secondary" href="/work-with-us.html#private">Book a Private Event</a>
+      <a class="btn-secondary" href="/work-with-us.html">Work With Us</a>
     </div>
 
     <p class="city-links">Murder mystery dinners near you: <a href="/murder-mystery-dinner-riverside.html">Riverside</a> &#183; <a href="/murder-mystery-dinner-temecula.html">Temecula</a> &#183; <a href="/murder-mystery-dinner-inland-empire.html">Inland Empire</a> &#183; <a href="/events.html">All Events</a></p>
   </main>
 
   <footer>
-    © 2026 Sleuth Society Co.™ · <a href="/">sleuthsocietycompany.com</a> · <a href="/events.html">Events &amp; Tickets</a> · <a href="/#faq">FAQ</a> · <a href="/#private-events">Private &amp; Corporate Events</a> · <a href="mailto:sleuthsocietycompany@gmail.com">sleuthsocietycompany@gmail.com</a>
+    © 2026 Sleuth Society Co.™ · <a href="/">sleuthsocietycompany.com</a> · <a href="/events.html">Events &amp; Tickets</a> · <a href="/#faq">FAQ</a> · <a href="/work-with-us.html">Work With Us</a> · <a href="mailto:sleuthsocietycompany@gmail.com">sleuthsocietycompany@gmail.com</a>
   </footer>
 </body>
 </html>
