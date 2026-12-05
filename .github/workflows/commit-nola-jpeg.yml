@@ -1,0 +1,39 @@
+name: Commit New Orleans event image
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  commit-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 image to JPEG
+        run: |
+          set -euo pipefail
+          python3 - << 'PY'
+          import base64
+          import pathlib
+          path = pathlib.Path("images/all-the-pretty-liars-new-orleans.jpg")
+          raw = path.read_bytes()
+          if raw.startswith(b"\xff\xd8\xff"):
+              print(f"{path} already jpeg ({len(raw)} bytes)")
+          else:
+              data = base64.b64decode(raw, validate=False)
+              if not data.startswith(b"\xff\xd8\xff"):
+                  raise SystemExit(f"{path} did not decode to a JPEG")
+              path.write_bytes(data)
+              print(f"{path} decoded to jpeg ({len(data)} bytes)")
+          PY
+      - name: Commit JPEG and remove this workflow
+        run: |
+          set -euo pipefail
+          rm -f .github/workflows/commit-nola-jpeg.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          git config user.name "sleuthsocietycompany-bot"
+          git config user.email "sleuthsocietycompany@gmail.com"
+          git add -A
+          git status
+          git commit -m "Store the New Orleans masquerade event image as a JPEG"
+          git push
