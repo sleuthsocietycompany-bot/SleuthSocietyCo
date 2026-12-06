@@ -233,6 +233,7 @@
     .wwu-checks input { width: auto; accent-color: var(--gold); }
     .wwu-form [aria-invalid="true"] { border-color: #e07a7a; }
     .wwu-hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+    .wwu-avail { margin: 0; font-style: italic; color: var(--muted); font-size: 0.98rem; line-height: 1.6; }
     .wwu-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 0.5rem; }
     .wwu-actions .btn-primary { border: 0; cursor: pointer; display: inline-block; min-width: 220px; }
     .wwu-actions .btn-primary[disabled] { opacity: 0.6; cursor: progress; }
@@ -284,8 +285,8 @@
 
   <main class="wwu">
       <div class="wwu-choose" role="tablist" aria-label="What would you like to do?">
-        <button type="button" class="wwu-tab" role="tab" id="tab-private" aria-controls="panel-private" aria-selected="true" tabindex="0"><span class="ico" aria-hidden="true">&#127881;</span><span class="t">Book a Private Event</span><span class="s">Parties &amp; celebrations</span></button>
-        <button type="button" class="wwu-tab" role="tab" id="tab-corporate" aria-controls="panel-corporate" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">&#127970;</span><span class="t">Corporate &amp; Venues</span><span class="s">Teams &amp; partners</span></button>
+        <button type="button" class="wwu-tab" role="tab" id="tab-private" aria-controls="panel-private" aria-selected="true" tabindex="0"><span class="ico" aria-hidden="true">&#127881;</span><span class="t">Book a Private Event</span><span class="s">Parties & celebrations</span></button>
+        <button type="button" class="wwu-tab" role="tab" id="tab-corporate" aria-controls="panel-corporate" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">&#127970;</span><span class="t">Corporate & Venues</span><span class="s">Teams & partners</span></button>
         <button type="button" class="wwu-tab" role="tab" id="tab-license" aria-controls="panel-license" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">&#128269;</span><span class="t">License Our Mysteries</span><span class="s">Host under your brand</span></button>
         <button type="button" class="wwu-tab" role="tab" id="tab-actor" aria-controls="panel-actor" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">&#127917;</span><span class="t">Become an Actor</span><span class="s">Join the cast</span></button>
         <button type="button" class="wwu-tab" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">&#9993;&#65039;</span><span class="t">General Contact</span><span class="s">Email us</span></button>
@@ -306,6 +307,9 @@
           <div class="full"><label for="private-theme_ideas">Theme ideas <span class="opt">(optional)</span></label><textarea id="private-theme_ideas" name="theme_ideas" placeholder="1920s Gatsby, Christmas, mob, Wonderland... or something all your own" maxlength="2000"></textarea></div>
           <div class="full"><label for="private-notes">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="private-notes" name="notes" maxlength="2000"></textarea></div>
           <div class="wwu-hp" aria-hidden="true"><label for="private-website">Leave this field empty</label><input id="private-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <div class="full">
+            <p class="wwu-avail">Planning something soon? Reach out anyway! All bookings are subject to cast availability, but we always do our best to make short-notice dates work.</p>
+          </div>
           <div class="full wwu-actions">
             <button type="submit" class="btn-primary">Send My Request</button>
             <a class="wwu-small wwu-mailto" href="mailto:sleuthsocietycompany@gmail.com">Prefer email? Send it from your email app</a>
@@ -320,7 +324,7 @@
       </section>
 
       <section class="wwu-panel" id="panel-corporate" role="tabpanel" aria-labelledby="tab-corporate" tabindex="0" hidden>
-        <h2>Corporate events &amp; venue partners</h2>
+        <h2>Corporate events & venue partners</h2>
         <p class="lead">Team building, holiday parties and client nights, or a venue that wants a show people talk about. No stage needed: our actors work the room table to table.</p>
         <p class="wwu-note">Planning a custom theme for your company? Give us at least 30 days&#8217; notice.</p>
         <p class="wwu-note">Planning a team event in New Orleans, Florida, the Carolinas, New York or Boston? <a href="/corporate-murder-mystery-east-coast.html">See East Coast corporate mysteries &#8594;</a></p>
@@ -337,6 +341,9 @@
           <div><label for="corporate-preferred_date">Preferred date <span class="opt">(optional)</span></label><input id="corporate-preferred_date" name="preferred_date" type="date" maxlength="200" /></div>
           <div class="full"><label for="corporate-notes">Tell us about it <span class="opt">(optional)</span></label><textarea id="corporate-notes" name="notes" placeholder="Goals for the event, budget range, timing, anything we should know" maxlength="2000"></textarea></div>
           <div class="wwu-hp" aria-hidden="true"><label for="corporate-website">Leave this field empty</label><input id="corporate-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <div class="full">
+            <p class="wwu-avail">Planning something soon? Reach out anyway! All bookings are subject to cast availability, but we always do our best to make short-notice dates work.</p>
+          </div>
           <div class="full wwu-actions">
             <button type="submit" class="btn-primary">Send My Inquiry</button>
             <a class="wwu-small wwu-mailto" href="mailto:sleuthsocietycompany@gmail.com">Prefer email? Send it from your email app</a>
@@ -423,7 +430,7 @@
   </main>
 
   <footer>
-    &#169; 2026 Sleuth Society Co.&#8482; &#183; <a href="/">sleuthsocietycompany.com</a> &#183; <a href="/events.html">Events &amp; Tickets</a> &#183; <a href="/#faq">FAQ</a> &#183; <a href="/upcoming-events.html">Upcoming Events</a> &#183; <a href="/acting-gigs.html">Acting Gigs</a> &#183; <a href="/work-with-us.html">Work With Us</a> &#183; <a href="/corporate-murder-mystery-east-coast.html">Corporate Events</a> &#183; <a href="/corporate-murder-mystery-team-building.html">Corporate Team Building</a> &#183; <a href="/murder-mystery-fundraiser.html">Fundraisers</a> &#183; <a href="/private-murder-mystery-party.html">Private Parties</a> &#183; <a href="/murder-mystery-company.html">About Us</a> &#183; <a href="/japan.html">日本 / Japan</a> &#183; <a href="/become-a-licensee.html">Become a Licensee</a> &#183; <a href="mailto:sleuthsocietycompany@gmail.com">sleuthsocietycompany@gmail.com</a>
+    &#169; 2026 Sleuth Society Co.&#8482; &#183; <a href="/">sleuthsocietycompany.com</a> &#183; <a href="/events.html">Events & Tickets</a> &#183; <a href="/#faq">FAQ</a> &#183; <a href="/upcoming-events.html">Upcoming Events</a> &#183; <a href="/acting-gigs.html">Acting Gigs</a> &#183; <a href="/work-with-us.html">Work With Us</a> &#183; <a href="/corporate-murder-mystery-east-coast.html">Corporate Events</a> &#183; <a href="/corporate-murder-mystery-team-building.html">Corporate Team Building</a> &#183; <a href="/murder-mystery-fundraiser.html">Fundraisers</a> &#183; <a href="/private-murder-mystery-party.html">Private Parties</a> &#183; <a href="/murder-mystery-company.html">About Us</a> &#183; <a href="/japan.html">日本 / Japan</a> &#183; <a href="/become-a-licensee.html">Become a Licensee</a> &#183; <a href="mailto:sleuthsocietycompany@gmail.com">sleuthsocietycompany@gmail.com</a>
   </footer>
 
   <script>
