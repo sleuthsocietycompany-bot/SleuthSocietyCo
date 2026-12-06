@@ -180,6 +180,27 @@
     footer a { color: var(--gold); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
+
+    .kai-portrait { margin: 1.4rem 0 0.35rem; }
+    .kai-portrait picture, .kai-portrait img { display: block; width: 100%; height: auto; }
+    .kai-portrait img { border: 1px solid rgba(201,168,76,0.35); border-radius: 2px; }
+    .kai-portrait figcaption { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.06em; color: var(--gold); text-align: center; margin-top: 0.7rem; }
+    .works-kicker { font-family: var(--brand-sans); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin: -0.45rem 0 0.85rem; }
+    .works-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin: 1.15rem 0 0.5rem; }
+    .work-card { border: 1px solid rgba(201,168,76,0.25); background: rgba(201,168,76,0.04); border-radius: 2px; overflow: hidden; display: flex; flex-direction: column; }
+    .work-card.flagship { border-color: rgba(201,168,76,0.55); }
+    .work-cover { background: #16130e; aspect-ratio: 2 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .work-cover img { width: 100%; height: 100%; object-fit: contain; }
+    .work-body { padding: 1rem 1.1rem 1.2rem; }
+    .work-badge { display: inline-block; font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dark); background: var(--gold); padding: 0.15rem 0.5rem; margin-bottom: 0.5rem; }
+    .work-card h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 700; line-height: 1.35; margin-bottom: 0.15rem; color: var(--cream); }
+    .work-jp { display: block; font-size: 0.98rem; color: var(--gold-light); font-weight: 600; margin-top: 0.1rem; }
+    .work-meta { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.03em; color: var(--gold); margin: 0.4rem 0 0.55rem; }
+    .work-card p { font-size: 0.95rem; margin: 0; line-height: 1.7; }
+    @media (max-width: 560px) {
+      .works-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+    }
+
     @media (max-width: 700px) {
       .wwu-form { grid-template-columns: 1fr; }
       .wwu-actions .btn-primary { width: 100%; }
@@ -213,6 +234,77 @@
     <h2>日本のホスト、カイ・ワタナリ</h2>
     <p>日本での開催は、ライセンシーのカイ・ワタナリ（Kai Watanari）がホストを務めます。Sleuth Society にとって、初めての海外ライセンシーです。</p>
     <p>カイは Sleuth Society のクリエイティブ・パートナーとして、オリジナルのマーダーミステリーも手がけ、ホストしています。日本語と英語の両方で、日本のゲストにも、アメリカをはじめ海外からのゲストにも楽しんでいただけます。</p>
+
+    <figure class="kai-portrait">
+      <picture>
+        <source type="image/webp" srcset="/images/japan/kai-watanari.webp" />
+        <img src="/images/japan/kai-watanari.jpg" width="1108" height="791" alt="カイ・ワタナリ（Kai Watanari）。白い袍をまとい、両手を広げ、夜の火と火花の前に立つ。" loading="lazy" decoding="async" />
+      </picture>
+      <figcaption>カイ・ワタナリ（Kai Watanari / 渡成 櫂）</figcaption>
+    </figure>
+
+    <h2 id="kai-works">カイのオリジナル作品</h2>
+    <p class="works-kicker">Kai&#8217;s original mysteries</p>
+    <p>民間信仰や閉じた共同体、現代の怪奇を題材にした、カイ自身のオリジナル作品です。</p>
+
+    <div class="works-grid">
+      <article class="work-card flagship">
+        <div class="work-cover">
+          <picture>
+            <source type="image/webp" srcset="/images/japan/birth-goddess-island.webp" />
+            <img src="/images/japan/birth-goddess-island.jpg" width="512" height="768" alt="『孕神島（Birth Goddess Island）』の表紙。霧の海に浮かぶ島と赤い鳥居。" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <div class="work-body">
+          <span class="work-badge">Flagship</span>
+          <h3>Birth Goddess Island <span class="work-jp">孕神島</span></h3>
+          <p class="work-meta">6&#8211;7人 &#183; 約270分</p>
+          <p>古来より、孕神島は安産と豊漁の神力を持つと信じられてきた、信仰と奇妙な習わしが深く刻まれた禁足の地です。世界遺産の候補地となった島に八人の訪問者が訪れ、翌朝、上陸に必要な禊を拒んだ男が遺体で見つかります。</p>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-cover">
+          <picture>
+            <source type="image/webp" srcset="/images/japan/serpent-valley.webp" />
+            <img src="/images/japan/serpent-valley.jpg" width="533" height="800" alt="『蟒蛇谷（Serpent Valley）』の表紙。赤い着物の女性が雨の山村に座っている。" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <div class="work-body">
+          <h3>Serpent Valley <span class="work-jp">蟒蛇谷</span></h3>
+          <p class="work-meta">7人 &#183; 約270分</p>
+          <p>雑誌のライターたちが、よそ者を温かく迎える山村を訪れます。奇妙な儀式の夜に土砂崩れが村を襲い、多くの命が失われます。災いを招いたと疑われた生き残りの客人たちは、儀式に隠された目的と真実を暴き、自らの潔白を証明しなければなりません。</p>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-cover">
+          <picture>
+            <source type="image/webp" srcset="/images/japan/laughter-of-the-returned.webp" />
+            <img src="/images/japan/laughter-of-the-returned.jpg" width="496" height="800" alt="『還り人が嗤う（Laughter of the Returned）』の表紙。白い装束の老人が村の路地に立つ。" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <div class="work-body">
+          <h3>Laughter of the Returned <span class="work-jp">還り人が嗤う</span></h3>
+          <p class="work-meta">4人 &#183; 約120分</p>
+          <p>人里離れた山村・水依郷では、村を出て後に戻ってきた者は「還り人」として神のように迎えられます。新しい還り人の出現を祝う祭り前夜、連続殺人が始まります。還ってきたのは生ける神か、それとも殺人者か。</p>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-cover">
+          <picture>
+            <source type="image/webp" srcset="/images/japan/yorigami-village.webp" />
+            <img src="/images/japan/yorigami-village.jpg" width="485" height="800" alt="『寄神村（Yorigami Village）』の公演ポスター。炎の前で両手を広げる男と、祈る人々。" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <div class="work-body">
+          <h3>Yorigami Village <span class="work-jp">寄神村</span></h3>
+          <p class="work-meta">34人 &#183; 約6時間 &#183; 没入型公演</p>
+          <p>廃校全体を舞台にした、34人・約6時間の没入型マーダーミステリーです。古い民間信仰が残る集落で、「超霊能力」を掲げる教団が村おこしイベントの日に学校を占拠します。プレイヤーは村人や教団の一員などとなり、校舎全体を探索し、情報を集め、交渉し、真実を推理します。</p>
+        </div>
+      </article>
+    </div>
 
     <h2>体験について</h2>
     <p>舞台も、客席と舞台を隔てる「第四の壁」もありません。物語は宴のまっただなかで進み、役者はテーブルを回りながら役を演じ続けます。ゲストお一人おひとりにキャラクターカードをお渡しし、QRコードからその役だけの秘密の動画が開きます。</p>
@@ -271,7 +363,7 @@
 
     <section class="en-block" lang="en">
       <h2>In English</h2>
-      <p>Sleuth Society is coming to Japan. Kai Watanari is our licensee and host in Japan, and our first international licensee. He is also a creative partner of Sleuth Society and hosts his own original murder mysteries, in Japanese and English, for both Japanese and American guests. Interactive murder mystery dinner parties &#8212; for private and corporate events and fundraisers &#8212; are coming soon. Show dates have not been announced yet. Please use the inquiry form on this page, and we will be in touch.</p>
+      <p>Sleuth Society is coming to Japan. Kai Watanari is our licensee and host in Japan, and our first international licensee. He is also a creative partner of Sleuth Society and hosts his own original murder mysteries, in Japanese and English, for both Japanese and American guests. His photo and the covers of those original mysteries &#8212; including the flagship title Birth Goddess Island and the six-hour immersive production Yorigami Village, for 34 players &#8212; appear in the section above. Interactive murder mystery dinner parties &#8212; for private and corporate events and fundraisers &#8212; are coming soon. Show dates have not been announced yet. Please use the inquiry form on this page, and we will be in touch.</p>
     </section>
 
     <p class="pg-links">Also see: <a href="/work-with-us.html">Work With Us</a> &#183; <a href="/upcoming-events.html">Upcoming Events</a> &#183; <a href="/become-a-licensee.html">Become a Licensee</a> &#183; <a href="mailto:sleuthsocietycompany@gmail.com">sleuthsocietycompany@gmail.com</a></p>
