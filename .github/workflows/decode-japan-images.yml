@@ -1,0 +1,71 @@
+name: Decode Japan page images
+on:
+  push:
+    paths:
+      - '.github/workflows/decode-japan-images.yml'
+      - 'images/japan/japan-images.tar.b64'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and extract images
+        run: |
+          set -euo pipefail
+          python3 - << 'PY'
+          import base64
+          import io
+          import tarfile
+          import pathlib
+          src = pathlib.Path("images/japan/japan-images.tar.b64")
+          if not src.is_file():
+              raise SystemExit("missing images/japan/japan-images.tar.b64")
+          data = base64.b64decode(src.read_bytes(), validate=False)
+          dest_dir = pathlib.Path("images/japan")
+          dest_dir.mkdir(parents=True, exist_ok=True)
+          allowed = set()
+          with tarfile.open(fileobj=io.BytesIO(data), mode="r") as tar:
+              for member in tar.getmembers():
+                  name = pathlib.Path(member.name).name
+                  if not member.isfile() or "/" in member.name.replace("\\", "/") and pathlib.Path(member.name).parent.name not in {"", "."}:
+                      # only flat file names
+                      if pathlib.Path(member.name).parent.as_posix() not in {".", ""}:
+                          raise SystemExit(f"unexpected path in archive: {member.name}")
+                  if not (name.endswith(".jpg") or name.endswith(".webp")):
+                      raise SystemExit(f"unexpected file in archive: {member.name}")
+                  allowed.add(name)
+                  extracted = tar.extractfile(member)
+                  payload = extracted.read()
+                  if name.endswith(".jpg") and not payload.startswith(b"\xff\xd8\xff"):
+                      raise SystemExit(f"{name} is not a JPEG")
+                  if name.endswith(".webp") and not payload.startswith(b"RIFF"):
+                      raise SystemExit(f"{name} is not a WebP")
+                  (dest_dir / name).write_bytes(payload)
+                  print(f"{dest_dir / name} extracted ({len(payload)} bytes)")
+          expected = {
+              "kai-watanari.jpg", "kai-watanari.webp",
+              "birth-goddess-island.jpg", "birth-goddess-island.webp",
+              "serpent-valley.jpg", "serpent-valley.webp",
+              "laughter-of-the-returned.jpg", "laughter-of-the-returned.webp",
+              "yorigami-village.jpg", "yorigami-village.webp",
+          }
+          if allowed != expected:
+              raise SystemExit(f"archive files mismatch: {sorted(allowed)}")
+          PY
+      - name: Commit images and remove sources
+        run: |
+          set -euo pipefail
+          rm -f images/japan/japan-images.tar.b64
+          rm -f .github/workflows/decode-japan-images.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          git config user.name "sleuthsocietycompany-bot"
+          git config user.email "sleuthsocietycompany@gmail.com"
+          git add -A
+          git status
+          git commit -m "Store Kai Watanari photo and original mystery covers as images"
+          git pull --rebase origin main
+          git push
