@@ -165,6 +165,8 @@
     .wwu-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 0.5rem; }
     .wwu-actions .btn-primary { border: 0; cursor: pointer; display: inline-block; min-width: 220px; }
     .wwu-actions .btn-primary[disabled] { opacity: 0.6; cursor: progress; }
+    .wwu-avail { margin: 0 0 0.35rem; font-style: italic; color: var(--muted); font-size: 0.98rem; line-height: 1.7; }
+    .wwu-avail[lang="en"] { margin-bottom: 0; font-size: 0.95rem; }
     .wwu-small { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.02em; color: var(--muted); }
     .wwu-msg { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 2px; font-size: 1.05rem; }
     .wwu-msg[hidden] { display: none; }
@@ -349,6 +351,10 @@
       <div><label for="japan-preferred_date">希望日 <span class="opt">（任意）</span></label><input id="japan-preferred_date" name="preferred_date" type="date" /></div>
       <div class="full"><label for="japan-notes">ご質問・ご要望 <span class="opt">（任意）</span></label><textarea id="japan-notes" name="notes" maxlength="2000"></textarea></div>
       <div class="wwu-hp" aria-hidden="true"><label for="japan-website">この欄は空のままにしてください</label><input id="japan-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+      <div class="full">
+        <p class="wwu-avail" lang="ja">近日中の開催でも、まずはご相談ください。ご予約はキャストの都合によりますが、できる限りご希望に添えるよう努めます。</p>
+        <p class="wwu-avail" lang="en">Planning something soon? Reach out anyway! All bookings are subject to cast availability, but we always do our best to make short-notice dates work.</p>
+      </div>
       <div class="full wwu-actions">
         <button type="submit" class="btn-primary">送信する</button>
         <a class="wwu-small wwu-mailto" href="mailto:sleuthsocietycompany@gmail.com?subject=%5BJapan%20%E2%80%93%20forward%20to%20Kai%20Watanari%5D%20Inquiry">メールアプリから送る</a>
