@@ -336,6 +336,18 @@
     .venue-city { font-size: 0.95rem; font-style: italic; color: rgba(242,235,217,0.6); margin-bottom: 0.6rem; }
     .venue-status a { color: var(--gold); text-decoration: none; }
     .venue-soon { border-style: dashed; border-color: rgba(201,168,76,0.3); }
+    .vendor-badge { display:inline-block; margin-top:1.4rem; padding:0.55rem 1.4rem; border:1px solid rgba(201,168,76,0.45); font-family:'Josefin Sans',sans-serif; font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); }
+    .venue-buckets { display:flex; flex-direction:column; gap:1rem; margin-top:3rem; }
+    .venue-bucket { background:var(--dark-card); border:1px solid rgba(201,168,76,0.2); }
+    .venue-bucket[open] { border-color:rgba(201,168,76,0.45); }
+    .venue-bucket summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.4rem 1.8rem; }
+    .venue-bucket summary::-webkit-details-marker { display:none; }
+    .vb-title { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:var(--cream); }
+    .vb-meta { font-family:'Josefin Sans',sans-serif; font-size:0.62rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold-dim); margin-left:0.8rem; }
+    .vb-toggle { color:var(--gold); font-size:1.4rem; line-height:1; transition:transform 0.3s; }
+    .venue-bucket[open] .vb-toggle { transform:rotate(45deg); }
+    .venue-bucket .venue-grid { margin-top:0; padding:0 1.8rem 1.8rem; }
+    .venue-card.venue-feature { border-color:rgba(201,168,76,0.45); }
     .near-you { background: var(--dark-mid); border-top: 1px solid rgba(201,168,76,0.15); }
     .region-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 3rem; }
     .region-card { background: var(--dark-card); border: 1px solid rgba(201,168,76,0.15); padding: 2rem 1.5rem; text-align: center; }
@@ -662,16 +674,11 @@
       <a href="#how" class="btn-outline">How It Works</a>
     </div>
     <p class="hero-next">Next case: Dead as a Doornail &#183; Fri, Dec 18 &#183; Redondo Beach &#8212; <a href="https://rbhlholidaymurdermysterydinner.eventbrite.com" target="_blank" rel="noopener">Buy tickets, $75 with dinner &#8594;</a></p>
-    <p class="hero-vendor">&#10022; Approved Vendor at UCLA Lake Arrowhead Lodge &#10022;<span>Now hosting in Southern California, New Orleans and Japan</span></p>
     <a href="#venues" class="partner-flash" aria-label="New partner: Living Spaces, corporate event"><span class="pf-tag">New Partner</span><span>Living Spaces</span><span class="pf-sep">&#183;</span><span>Corporate Event</span></a>
   </section>
 
   <div class="gold-banner">
     <p>&#10022; &nbsp; Dead as a Doornail: A Christmas Murder Mystery &#8212; Dec 4 in Riverside & Dec 18 in Redondo Beach &nbsp; &#10022; &nbsp; Last Dance: Putting the Gore in Groove &#8212; New Year&#8217;s Eve at Sycamore Inn &nbsp; &#10022; &nbsp; All the Pretty Liars &#8212; Mar 19 in New Orleans &nbsp; &#10022;</p>
-  </div>
-
-  <div class="vendor-cred">
-    <p>Approved vendor at UCLA Lake Arrowhead Lodge</p>
   </div>
 
   <section class="intro" id="about">
@@ -874,9 +881,14 @@
         <span class="section-eyebrow">Our Venues</span>
         <h2 class="section-title">Our Partner <em>Venues</em></h2>
         <div class="gold-rule" style="margin:1.5rem auto;"></div>
-        <p style="color:rgba(242,235,217,0.65);font-size:1.05rem;line-height:1.8;">We partner with some of the most atmospheric venues in Southern California to bring you unforgettable immersive experiences. More venues coming soon.</p>
+        <p style="color:rgba(242,235,217,0.65);font-size:1.05rem;line-height:1.8;">We partner with some of the most atmospheric venues in California, New Orleans and now Japan. Tap a region to see its venues.</p>
+        <div class="vendor-badge">&#10022; Approved Vendor at UCLA Lake Arrowhead Lodge &#10022;</div>
       </div>
-      <div class="venue-grid">
+      <div class="venue-buckets">
+        <details class="venue-bucket">
+          <summary><span><span class="vb-title">California</span><span class="vb-meta">Southern California & beyond</span></span><span class="vb-toggle">+</span></summary>
+          <div class="venue-grid">
+        <div class="venue-card venue-feature"><div class="venue-icon">&#127794;</div><div class="venue-name">UCLA Lake Arrowhead Lodge</div><div class="venue-city">Lake Arrowhead, CA</div><div class="venue-status active">&#9679; Approved Vendor</div></div>
         <div class="venue-card"><div class="venue-icon">&#127866;</div><div class="venue-name"><a href="https://www.relentlessbrewingandspirits.com/temecula" target="_blank" rel="noopener">Relentless Brewing</a></div><div class="venue-city">Temecula, CA</div><div class="venue-status">Past Partner</div></div>
         <div class="venue-card"><div class="venue-icon">&#127912;</div><div class="venue-name">Life Art 360</div><div class="venue-city">Riverside, CA</div><div class="venue-status">Dec 4 &#183; Coming Soon</div></div>
         <div class="venue-card"><div class="venue-icon">&#128218;</div><div class="venue-name"><a href="https://redondobeachhistoriclibrary.com/" target="_blank" rel="noopener">Redondo Beach Historic Library</a></div><div class="venue-city">Redondo Beach, CA</div><div class="venue-status">Dec 18 &#183; Tickets Available</div></div>
@@ -887,6 +899,20 @@
         <div class="venue-card"><div class="venue-icon">&#127837;</div><div class="venue-name"><a href="https://www.osf.com/location/rancho-cucamonga-ca/" target="_blank" rel="noopener">The Old Spaghetti Factory</a></div><div class="venue-city">Rancho Cucamonga, CA</div><div class="venue-status">Past Partner</div></div>
         <div class="venue-card"><div class="venue-icon">&#127828;</div><div class="venue-name">Hamburger Mary&#8217;s</div><div class="venue-city">Ontario, CA</div><div class="venue-status">Past Partner</div></div>
         <div class="venue-card venue-soon"><div class="venue-icon">&#10022;</div><div class="venue-name">More Venues</div><div class="venue-city">Coming Soon</div><div class="venue-status">Want to host? <a href="#contact">Get in touch</a></div></div>
+          </div>
+        </details>
+        <details class="venue-bucket">
+          <summary><span><span class="vb-title">New Orleans</span><span class="vb-meta">Louisiana</span></span><span class="vb-toggle">+</span></summary>
+          <div class="venue-grid">
+            <div class="venue-card"><div class="venue-icon">&#127927;</div><div class="venue-name"><a href="new-orleans-masquerade-murder-mystery.html">Bourbon Orleans Hotel</a></div><div class="venue-city">New Orleans, LA</div><div class="venue-status">Mar 19, 2027 &#183; <a href="https://www.eventbrite.com/e/all-the-pretty-liars-a-masquerade-murder-mystery-dinner-in-new-orleans-tickets-2005731215057" target="_blank" rel="noopener">Tickets Available</a></div></div>
+          </div>
+        </details>
+        <details class="venue-bucket">
+          <summary><span><span class="vb-title">Japan</span><span class="vb-meta">International</span></span><span class="vb-toggle">+</span></summary>
+          <div class="venue-grid">
+            <div class="venue-card venue-soon"><div class="venue-icon">&#128510;</div><div class="venue-name"><a href="japan.html">Sleuth Society Japan</a></div><div class="venue-city">Hosted by Kai Watanari</div><div class="venue-status">Venues Coming Soon &#183; <a href="japan.html">Inquire</a></div></div>
+          </div>
+        </details>
       </div>
     </div>
   </section>
