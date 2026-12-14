@@ -331,6 +331,18 @@
     .lic-form input:focus, .lic-form textarea:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
     .lic-form .btn-primary { width: 100%; cursor: pointer; }
     .lic-form-note { font-family: 'Josefin Sans', sans-serif !important; font-size: 0.6rem !important; font-style: normal !important; letter-spacing: 0.12em; text-transform: uppercase; margin: 1rem auto 0 !important; }
+    .lic-form [aria-invalid="true"] { border-color: #e07a7a; }
+    .lic-hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+    .lic-msg { margin-top: 0.5rem; padding: 0.9rem 1rem; border-radius: 2px; font-size: 1.05rem; }
+    .lic-msg[hidden] { display: none; }
+    .lic-msg.err { border: 1px solid #a84a4a; background: rgba(168,74,74,0.12); color: #f2c9c9; }
+    .lic-msg.err a { color: var(--gold-light); }
+    .lic-done { text-align: center; padding: 1.5rem 0.5rem; max-width: 480px; margin: 2rem auto 0; }
+    .lic-done[hidden] { display: none; }
+    .lic-done h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.7rem; margin-bottom: 0.5rem; }
+    .lic-done h3 em { color: var(--gold); }
+    .lic-done p { color: rgba(242,235,217,0.85); }
+    .lic-done a { color: var(--gold-light); }
     .lic-or { font-family: 'Josefin Sans', sans-serif !important; font-size: 0.62rem !important; font-style: normal !important; letter-spacing: 0.3em; text-transform: uppercase; margin: 2.2rem auto 1.2rem !important; }
   </style>
 </head>
@@ -661,15 +673,21 @@
       <div class="gold-rule" style="margin:1.5rem auto;"></div>
       <p>Be your own boss and host murder mysteries your way. Tell us a little about you and your business, and we&#8217;ll be in touch about licensing.</p>
       <a href="mailto:sleuthsocietycompany@gmail.com?subject=Licensing%20Inquiry" class="btn-primary">Join the Network: Apply &#8594;</a>
-      <p class="lic-or">or fill this out and we&#8217;ll open it in your email</p>
+      <p class="lic-or">or fill this out</p>
       <form class="lic-form" id="lic-form" novalidate>
         <div><label for="lic-name">Name</label><input id="lic-name" name="name" type="text" autocomplete="name" required /></div>
         <div><label for="lic-email">Email</label><input id="lic-email" name="email" type="email" autocomplete="email" required /></div>
         <div><label for="lic-business">Business <span style="color:var(--text-muted);letter-spacing:0.12em;">(optional)</span></label><input id="lic-business" name="business" type="text" autocomplete="organization" /></div>
         <div><label for="lic-message">Message</label><textarea id="lic-message" name="message" placeholder="What kind of events do you run, and where?"></textarea></div>
+        <div class="lic-hp" aria-hidden="true"><label for="lic-website">Leave this field empty</label><input id="lic-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
         <button type="submit" class="btn-primary">Send My Inquiry</button>
+        <div class="lic-msg err" role="alert" hidden></div>
       </form>
-      <p class="lic-form-note">This opens your email app with your details filled in. Nothing is stored on this site.</p>
+      <div class="lic-done" tabindex="-1" hidden>
+        <h3>Case <em>received</em></h3>
+        <p class="lic-done-text"></p>
+        <p style="margin-top:1rem;">Didn&#8217;t mean to stop there? <a href="/events.html">See upcoming events</a> or <a href="/">head home</a>.</p>
+      </div>
     </div>
   </section>
 
@@ -723,18 +741,112 @@
   </script>
   <script>
     (function () {
+      var ENDPOINT = 'https://ahzpvhdsugqhdfpaohvc.supabase.co/rest/v1/inquiries';
+      var PUBLIC_KEY = 'sb_publishable_fhm07iNPyUc7Pn7SHfB-jQ_rYTLcgjp'; /* publishable (public) key: insert-only access */
+      var EMAIL = 'sleuthsocietycompany@gmail.com';
+      var LABELS = { 'private': 'Private event request', corporate: 'Corporate / venue inquiry', license: 'Licensing inquiry', actor: 'Actor application' };
+      var loadedAt = Date.now();
+
       var form = document.getElementById('lic-form');
       if (!form) return;
+      var type = 'license';
+      var btn = form.querySelector('button[type="submit"]');
+      var err = form.querySelector('.lic-msg');
+      var done = form.parentNode.querySelector('.lic-done');
+      var btnText = btn.textContent;
+
+      function collect(form) {
+        var data = {}, fd = new FormData(form);
+        fd.forEach(function (v, k) {
+          v = String(v).trim();
+          if (k === 'availability') { data[k] = data[k] ? data[k] + ', ' + v : v; return; }
+          data[k] = v;
+        });
+        return data;
+      }
+      function pretty(k) { k = k.replace(/_/g, ' '); return k.charAt(0).toUpperCase() + k.slice(1); }
+      function mailtoFor(type, data) {
+        var lines = [];
+        Object.keys(data).forEach(function (k) { if (k !== 'website' && data[k]) lines.push(pretty(k) + ': ' + data[k]); });
+        return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent((LABELS[type] || 'Inquiry') + (data.name ? ': ' + data.name : '')) +
+               '&body=' + encodeURIComponent(lines.join('\n'));
+      }
+      function validate(form) {
+        var first = null;
+        Array.prototype.forEach.call(form.querySelectorAll('input, select, textarea'), function (el) {
+          if (el.name === 'website' || el.type === 'checkbox') return;
+          var ok = el.checkValidity();
+          if (ok && el.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+          if (ok && el.required) ok = el.value.trim() !== '';
+          el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+          if (!ok && !first) first = el;
+        });
+        return first;
+      }
+
+      function fail(text) {
+        err.innerHTML = '';
+        err.appendChild(document.createTextNode(text + ' '));
+        var a = document.createElement('a');
+        a.href = mailtoFor(type, collect(form));
+        a.textContent = 'Email it to us instead';
+        err.appendChild(a);
+        err.appendChild(document.createTextNode(' (opens your email app with your details filled in).'));
+        err.hidden = false;
+        btn.disabled = false;
+        btn.textContent = btnText;
+      }
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var v = function (id) { return (document.getElementById(id).value || '').trim(); };
-        var name = v('lic-name'), email = v('lic-email');
-        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          alert('Please add your name and a valid email address.');
+        err.hidden = true;
+        var bad = validate(form);
+        if (bad) {
+          err.textContent = 'Please fill in the highlighted fields' + (bad.type === 'email' ? ' (check your email address)' : '') + '.';
+          err.hidden = false;
+          bad.focus();
           return;
         }
-        var body = 'Name: ' + name + '\nEmail: ' + email + '\nBusiness: ' + v('lic-business') + '\n\n' + v('lic-message');
-        window.location.href = 'mailto:sleuthsocietycompany@gmail.com?subject=' + encodeURIComponent('Licensing Inquiry') + '&body=' + encodeURIComponent(body);
+        var data = collect(form);
+        if (data.website) { form.hidden = true; done.hidden = false; return; } /* honeypot: quietly drop */
+        var elapsed = Date.now() - loadedAt;
+        if (elapsed < 3000) { fail('That was quick! Please wait a moment and try again, or'); return; }
+
+        var payload = {};
+        Object.keys(data).forEach(function (k) {
+          if (['name', 'email', 'phone', 'website'].indexOf(k) === -1 && data[k] !== '') payload[k] = data[k].slice(0, 2000);
+        });
+        payload.elapsed_ms = elapsed;
+
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'apikey': PUBLIC_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ type: type, name: data.name, email: data.email, phone: data.phone || null, payload: payload, source_page: location.pathname }),
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function (res) {
+          clearTimeout(timer);
+          if (res.ok) {
+            form.hidden = true;
+            done.querySelector('.lic-done-text').textContent =
+              'Thanks, ' + data.name.split(' ')[0] + '! Your ' + (LABELS[type] || 'message').toLowerCase() +
+              ' is in. We\u2019ll reply to ' + data.email + '. Questions in the meantime? Email ' + EMAIL + '.';
+            done.hidden = false;
+            done.focus();
+            return;
+          }
+          return res.json().catch(function () { return {}; }).then(function (j) {
+            var m = j && j.message ? String(j.message) : '';
+            if (/too many|lot of messages|take a moment/i.test(m)) fail(m.replace(/[.\s]+$/, '') + '. Or');
+            else fail('We couldn\u2019t send that just now.');
+          });
+        }).catch(function () {
+          clearTimeout(timer);
+          fail('We couldn\u2019t send that just now.');
+        });
       });
     })();
   </script>
