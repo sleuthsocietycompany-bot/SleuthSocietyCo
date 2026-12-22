@@ -299,6 +299,17 @@
     .stat-number { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: 0.3rem; }
     .stat-label { font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-muted); }
     .events { background: var(--dark); }
+    /* Licensee announcement: Markice Moore */
+    .licensee-news { background: var(--dark-mid); border-top: 1px solid rgba(201,168,76,0.3); border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .licensee-news .news-card { max-width: 820px; margin: 0 auto; background: var(--dark-card); border: 1px solid var(--gold-dim); padding: 2.6rem 2.2rem; text-align: center; position: relative; }
+    .licensee-news .news-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--gold); }
+    .licensee-news .section-title { font-size: clamp(1.6rem, 4vw, 2.5rem); margin-bottom: 0; }
+    .licensee-news .section-title em { font-style: italic; color: var(--gold); }
+    .licensee-news .news-card p { font-size: 1.15rem; line-height: 1.9; color: rgba(242,235,217,0.8); max-width: 660px; margin: 0 auto; }
+    .licensee-news .news-card p em { font-style: italic; }
+    .licensee-news .news-card a { color: var(--gold); text-decoration: none; }
+    .licensee-news .news-card a:hover { color: var(--gold-light); text-decoration: underline; }
+    @media (max-width: 768px) { .licensee-news .news-card { padding: 2.2rem 1.4rem; } }
     .events-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
     .event-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
     .event-card { background: var(--dark-card); border: 1px solid rgba(201,168,76,0.12); position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
@@ -806,6 +817,17 @@
       <div class="events-all">
         <a href="events.html" class="btn-outline">All Events & Tickets &#8594;</a>
         <a href="upcoming-events.html" class="btn-outline" style="margin:0.6rem 0 0 0.6rem;">Upcoming Shows</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="licensee-news" id="markice-moore" aria-labelledby="markice-moore-title">
+    <div class="container">
+      <div class="news-card">
+        <span class="section-eyebrow">Licensee Spotlight</span>
+        <h2 class="section-title" id="markice-moore-title">Exciting News: <em>Markice Moore</em> Joins Sleuth Society as a Licensee</h2>
+        <div class="gold-rule" style="margin:1.5rem auto;"></div>
+        <p>We&#8217;re thrilled to announce that actor Markice Moore&mdash;known for <em>The Walking Dead</em>, <em>Snowfall</em>, <em>ATL</em>, and <em>BMF</em>&mdash;has licensed Sleuth Society&#8217;s original murder mystery material and is now an official Sleuth Society licensee. Markice will be hosting his own celebrity murder mystery dinners under the Sleuth Society brand. Follow him on Instagram at <a href="https://www.instagram.com/markicemooreinc/" target="_blank" rel="noopener">@markicemooreinc</a>.</p>
       </div>
     </div>
   </section>
