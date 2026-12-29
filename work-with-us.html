@@ -273,6 +273,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-44EFYPV9FH');
+  gtag('config', 'AW-18664454309');
 </script>
 </head>
 <body>
@@ -571,6 +572,12 @@
           }).then(function (res) {
             clearTimeout(timer);
             if (res.ok) {
+              if (type === 'private' || type === 'corporate') {
+                if (typeof gtag === 'function') {
+                  gtag('event', 'conversion', { send_to: 'AW-18664454309/ct4wCLqw49cdEKXx88NF' });
+                  gtag('event', 'generate_lead');
+                }
+              }
               form.hidden = true;
               done.querySelector('.wwu-done-text').textContent =
                 'Thanks, ' + data.name.split(' ')[0] + '! Your ' + (LABELS[type] || 'message').toLowerCase() +
