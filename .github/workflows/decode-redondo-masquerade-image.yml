@@ -1,0 +1,41 @@
+name: Decode Redondo masquerade image
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/decode-redondo-masquerade-image.yml'
+      - 'images/redondo-masquerade-images.tar.b64'
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and commit image
+        run: |
+          set -euo pipefail
+          python3 - << 'PY'
+          import base64, io, pathlib, tarfile
+          src = pathlib.Path("images/redondo-masquerade-images.tar.b64")
+          expected = {"redondo-beach-mar-13-masquerade.jpg"}
+          with tarfile.open(fileobj=io.BytesIO(base64.b64decode(src.read_bytes())), mode="r") as tar:
+              members = tar.getmembers()
+              if {m.name for m in members} != expected:
+                  raise SystemExit("unexpected archive contents")
+              for m in members:
+                  if not m.isfile():
+                      raise SystemExit("unexpected archive entry")
+                  data = tar.extractfile(m).read()
+                  if not data.startswith(b"\xff\xd8\xff"):
+                      raise SystemExit("not a JPEG")
+                  (pathlib.Path("images") / m.name).write_bytes(data)
+          PY
+          rm -f images/redondo-masquerade-images.tar.b64 .github/workflows/decode-redondo-masquerade-image.yml
+          git config user.name "sleuthsocietycompany-bot"
+          git config user.email "sleuthsocietycompany@gmail.com"
+          git add images/redondo-beach-mar-13-masquerade.jpg images/redondo-masquerade-images.tar.b64 .github/workflows/decode-redondo-masquerade-image.yml
+          git commit -m "Store Redondo masquerade image"
+          git pull --rebase origin main
+          git push origin HEAD:main
