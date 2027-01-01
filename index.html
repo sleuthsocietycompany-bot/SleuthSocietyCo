@@ -499,9 +499,10 @@
        Built by JavaScript only, so search engines and no-JS visitors just see the page.
        To change the text, turn off the music, or turn the whole thing off,
        edit CURTAIN_CONFIG right below.
-       Music: Vivaldi, "Winter" (The Four Seasons), I. Allegro non molto,
-       performed by The Modena Chamber Orchestra (Musopen), Public Domain Mark
-       (no attribution required). 7-second clip lives in /audio/winter-clip.js and
+       Music: "The Charleston", Golden Gate Orchestra (California Ramblers),
+       Edison 51542-R, recorded April 2, 1925. Public domain (no attribution required).
+       Source: https://commons.wikimedia.org/wiki/File:Charleston_(1925)_-_Edison_51542-R.ogg
+       7-second clip lives in /audio/charleston-clip.js and
        only loads after a visitor taps the curtain.
   ============================================================================ -->
   <script>
@@ -513,7 +514,7 @@
       seasonalEnds: "2027-01-16T00:00:00-08:00",       // Jan 16, 2027, midnight Pacific
       fallbackTitle: "Everyone Is a Suspect",
       fallbackSubtitle: "",
-      music: true,                                     // false = no Vivaldi when visitors tap
+      music: true,                                     // false = no music when visitors tap
       holdMs: 1200,                                    // how long the title shows before opening
       openMs: 1500,                                    // how long the curtains take to open
       oncePerSession: true                             // true = show once per browser session
@@ -526,7 +527,6 @@
       if (!newYear) {
         C.title = C.fallbackTitle;
         C.subtitle = C.fallbackSubtitle;
-        C.music = false;
       }
       try { if (C.oncePerSession && sessionStorage.getItem(KEY)) return; } catch (e) {}
       var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -643,7 +643,7 @@
         try { ctx = new AC(); if (ctx.resume) ctx.resume(); } catch (e) { return; }
         function go() {
           try {
-            var b64 = (window.SSC_WINTER_CLIP || '').split(',')[1];
+            var b64 = (window.SSC_CHARLESTON_CLIP || '').split(',')[1];
             if (!b64) return;
             var bin = atob(b64), buf = new Uint8Array(bin.length);
             for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
@@ -663,9 +663,9 @@
             if (p && p.then) p.then(null, function () {});
           } catch (e) {}
         }
-        if (window.SSC_WINTER_CLIP) { go(); return; }
+        if (window.SSC_CHARLESTON_CLIP) { go(); return; }
         var s = document.createElement('script');
-        s.src = '/audio/winter-clip.js';
+        s.src = '/audio/charleston-clip.js';
         s.async = true;
         s.onload = go;
         document.head.appendChild(s);
