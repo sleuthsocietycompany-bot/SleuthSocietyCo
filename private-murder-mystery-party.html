@@ -11,14 +11,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Private Murder Mystery Party in Los Angeles | Sleuth Society Co." />
   <meta property="og:description" content="Book a private murder mystery party in Los Angeles or Southern California for birthdays, bachelorettes and holidays. Live actors, no stage needed." />
-  <meta property="og:image" content="https://sleuthsocietycompany.com/Sleuth-logo.jpeg" />
-  <meta property="og:image:alt" content="Sleuth Society Co. logo" />
+  <meta property="og:image" content="https://sleuthsocietycompany.com/images/private-party/private-party-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sleuth Society cast in costume, including Alice in Wonderland characters, at a murder mystery party" />
   <meta property="og:url" content="https://sleuthsocietycompany.com/private-murder-mystery-party.html" />
   <meta property="og:site_name" content="Sleuth Society Co." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Private Murder Mystery Party in Los Angeles | Sleuth Society Co." />
   <meta name="twitter:description" content="Book a private murder mystery party in Los Angeles or Southern California for birthdays, bachelorettes and holidays. Live actors, no stage needed." />
-  <meta name="twitter:image" content="https://sleuthsocietycompany.com/Sleuth-logo.jpeg" />
+  <meta name="twitter:image" content="https://sleuthsocietycompany.com/images/private-party/private-party-og.jpg" />
+  <meta name="twitter:image:alt" content="Sleuth Society cast in costume, including Alice in Wonderland characters, at a murder mystery party" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
@@ -239,7 +242,38 @@
     footer a { color: var(--gold); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
+
+    /* Photo hero and gallery */
+    .hero { padding-bottom: 2rem; }
+    .hero-photos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.6rem; max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
+    .hero-photos figure { margin: 0; position: relative; overflow: hidden; border: 1px solid rgba(201,168,76,0.35); border-radius: 3px; background: #16130e; aspect-ratio: 4 / 3; }
+    .hero-photos figure { aspect-ratio: auto; }
+    .hero-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-photos .hp-main img { object-position: center 35%; }
+    .hero-photos .hp-clue img { object-position: center 30%; }
+    .hero-cta { margin: 1.5rem 0 0.5rem; padding: 0 1.5rem; }
+    .see-action { margin-top: 2.6rem; }
+    .see-action h2 { margin-top: 0; }
+    .see-lead { margin-bottom: 1.2rem; }
+    .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+    .photo-card { margin: 0; border: 1px solid rgba(201,168,76,0.28); border-radius: 3px; overflow: hidden; background: rgba(201,168,76,0.04); display: flex; flex-direction: column; }
+    .photo-card .ph { aspect-ratio: 4 / 5; overflow: hidden; background: #16130e; }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-card figcaption { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.06em; line-height: 1.5; color: #cfc6b2; padding: 0.65rem 0.7rem 0.75rem; }
+    .photo-card.wide { grid-column: span 3; }
+    .photo-card.wide .ph { aspect-ratio: 1068 / 620; }
+    .photo-card.wide img { object-position: center 35%; }
+
+    @media (max-width: 700px) {
+      .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+      .photo-card.wide { grid-column: span 2; }
+    }
     @media (max-width: 520px) {
+      .hero { padding: 2.25rem 1.25rem 1.25rem; }
+      .hero-photos { grid-template-columns: 1.5fr 1fr 1fr; gap: 0.4rem; padding: 0 1rem; }
+      .hero-photos figure { aspect-ratio: auto; min-height: 130px; }
+      .hero-cta { margin-top: 1.1rem; }
+      .hero-cta .btn-primary, .hero-cta .btn-secondary { padding: 0.8rem 1.1rem; }
       nav { padding: 1rem; gap: 0.75rem; }
       nav a.logo { font-size: 0.9rem; }
       nav a.nav-home { display: none; }
@@ -273,18 +307,69 @@
     <div class="divider"></div>
   </div>
 
+  <div class="hero-photos" aria-label="Photos from Sleuth Society murder mystery parties">
+    <figure class="hp-main">
+      <img src="/images/private-party/party-cast-in-costume-720.webp" srcset="/images/private-party/party-cast-in-costume-720.webp 720w, /images/private-party/party-cast-in-costume.webp 1068w" sizes="(max-width: 520px) 50vw, (max-width: 1040px) 48vw, 490px" alt="Sleuth Society cast in costume, including Alice in Wonderland characters, posing together at a murder mystery party" width="1068" height="770" fetchpriority="high" decoding="async" />
+    </figure>
+    <figure class="hp-mingling">
+      <img src="/images/private-party/party-guests-mingling-480.webp" srcset="/images/private-party/party-guests-mingling-480.webp 480w, /images/private-party/party-guests-mingling.webp 720w" sizes="(max-width: 520px) 25vw, 240px" alt="Guests in costume mingling on the dance floor under purple lights at a Sleuth Society murder mystery night" width="720" height="1280" decoding="async" />
+    </figure>
+    <figure class="hp-clue">
+      <img src="/images/private-party/party-actor-reading-clue-480.webp" srcset="/images/private-party/party-actor-reading-clue-480.webp 480w, /images/private-party/party-actor-reading-clue.webp 720w" sizes="(max-width: 520px) 25vw, 240px" alt="A Sleuth Society actor in costume reading a clue sheet beside a glowing clue board" width="720" height="1280" decoding="async" />
+    </figure>
+  </div>
+  <div class="pg-cta hero-cta">
+    <a class="btn-primary" href="/work-with-us.html#private">Book a Private Party &#8594;</a>
+    <a class="btn-secondary" href="/upcoming-events.html">Upcoming Events</a>
+  </div>
+
   <main class="pg-body">
     <p>Planning a private murder mystery party in Los Angeles or Southern California? Sleuth Society Co. brings a live, interactive murder mystery to your birthday, bachelorette, holiday party or team night. Costumed actors, secret character cards and a killer hiding among your guests do the rest.</p>
     <p class="area-list">Los Angeles &#183; Inland Empire &#183; Riverside &#183; Temecula &#183; Southern California</p>
 
-    <div class="pg-cta">
-      <a class="btn-primary" href="/work-with-us.html#private">Book a Private Party &#8594;</a>
-      <a class="btn-secondary" href="/upcoming-events.html">Upcoming Events</a>
-    </div>
-
     <h2>A murder mystery party with real actors</h2>
     <p>Murder mystery games you buy in a box rely on your guests to do all the work. A Sleuth Society party is different. Costumed actors work the room table to table and stay in character all night, so there is always a suspect to question and a secret to uncover. Your guests simply show up, play along and enjoy the story.</p>
     <p>Every guest gets a cut-out character card with a QR code that unlocks their own secret video. Nobody knows who the killer is until the night unfolds, and nobody has to memorize a script. Guests can play an active character with a full backstory and motive, or take the role of an investigator and interrogate the room.</p>
+
+
+    <section class="see-action" aria-labelledby="see-action-title">
+    <h2 id="see-action-title">See it in action</h2>
+    <p class="see-lead">Real moments from Sleuth Society murder mystery nights: costumed performers, guests in character and the sealed dossiers that set the scene.</p>
+    <div class="photo-grid">
+      <figure class="photo-card wide">
+        <div class="ph"><img src="/images/private-party/party-cast-in-costume-720.webp" srcset="/images/private-party/party-cast-in-costume-720.webp 720w, /images/private-party/party-cast-in-costume.webp 1068w" sizes="(max-width: 700px) 92vw, 820px" alt="Sleuth Society cast in costume, including Alice in Wonderland characters, posing together at a murder mystery party" width="1068" height="770" loading="lazy" decoding="async" /></div>
+        <figcaption>Our costumed cast, ready to bring the story to life</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <div class="ph"><img src="/images/private-party/party-actor-reading-clue-480.webp" srcset="/images/private-party/party-actor-reading-clue-480.webp 480w, /images/private-party/party-actor-reading-clue.webp 720w" sizes="(max-width: 700px) 46vw, 270px" alt="A Sleuth Society actor in costume reading a clue sheet beside a glowing clue board" width="720" height="1280" loading="lazy" decoding="async" /></div>
+        <figcaption>Live actors stay in character all night</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <div class="ph"><img src="/images/private-party/party-guest-character-card-480.webp" srcset="/images/private-party/party-guest-character-card-480.webp 480w, /images/private-party/party-guest-character-card.webp 720w" sizes="(max-width: 700px) 46vw, 270px" alt="A guest in costume and sunglasses holding her character card at the bar" width="720" height="1280" loading="lazy" decoding="async" /></div>
+        <figcaption>Every guest gets a secret character card</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <div class="ph"><img src="/images/private-party/party-guests-mingling-480.webp" srcset="/images/private-party/party-guests-mingling-480.webp 480w, /images/private-party/party-guests-mingling.webp 720w" sizes="(max-width: 700px) 46vw, 270px" alt="Guests in costume mingling on the dance floor under purple lights at a Sleuth Society murder mystery night" width="720" height="1280" loading="lazy" decoding="async" /></div>
+        <figcaption>Suspects mingle while the mystery unfolds</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <div class="ph"><img src="/images/private-party/party-actor-in-costume-480.webp" srcset="/images/private-party/party-actor-in-costume-480.webp 480w, /images/private-party/party-actor-in-costume.webp 720w" sizes="(max-width: 700px) 46vw, 270px" alt="A Sleuth Society performer in a dark costume and sunglasses posing with arms outstretched outside the venue" width="720" height="1280" loading="lazy" decoding="async" /></div>
+        <figcaption>Performers work the room table to table</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <div class="ph"><img src="/images/private-party/party-performer-with-poster-480.webp" srcset="/images/private-party/party-performer-with-poster-480.webp 480w, /images/private-party/party-performer-with-poster.webp 720w" sizes="(max-width: 700px) 46vw, 270px" alt="A smiling Sleuth Society performer in costume pointing at the show poster at the venue" width="720" height="1018" loading="lazy" decoding="async" /></div>
+        <figcaption>A night your guests will talk about</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <div class="ph"><img src="/images/private-party/party-character-dossiers-600.webp" srcset="/images/private-party/party-character-dossiers-600.webp 600w, /images/private-party/party-character-dossiers.webp 900w" sizes="(max-width: 700px) 46vw, 270px" alt="Wax-sealed character dossiers for Shadows Over Salem laid out on a candlelit wooden table" width="900" height="1200" loading="lazy" decoding="async" /></div>
+        <figcaption>Sealed dossiers and clues set the scene</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <div class="ph"><img src="/images/private-party/party-last-dance-winners-600.webp" srcset="/images/private-party/party-last-dance-winners-600.webp 600w, /images/private-party/party-last-dance-winners.webp 900w" sizes="(max-width: 700px) 46vw, 270px" alt="Three guests holding certificates in front of the Last Dance disco murder mystery backdrop" width="900" height="1200" loading="lazy" decoding="async" /></div>
+        <figcaption>Celebrate the winning detectives at the reveal</figcaption>
+      </figure>
+    </div>
+    </section>
 
     <h2>Parties we plan</h2>
     <div class="role-grid">
