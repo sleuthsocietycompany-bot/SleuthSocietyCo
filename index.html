@@ -438,6 +438,49 @@
     .private-cta p { font-size: 1.05rem; font-style: italic; line-height: 1.8; color: rgba(242,235,217,0.7); max-width: 560px; margin: 0 auto 1.8rem; }
     footer a { color: var(--gold); text-decoration: none; }
     footer a:hover { color: var(--gold-light); }
+
+    /* Homepage upcoming lineup */
+    .show-lineup { position: relative; padding: 6.5rem 1.5rem 2rem; background: linear-gradient(180deg,#14100b,#0E0C09); border-bottom: 1px solid rgba(201,168,76,.25); }
+    .show-lineup .container { max-width: 1200px; }
+    .lineup-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .6rem 1rem; margin-bottom: 1.25rem; }
+    .lineup-head h2 { font-family: 'Playfair Display',Georgia,serif; font-size: clamp(1.7rem,3.5vw,2.5rem); line-height: 1.15; color: #E8C97A; }
+    .lineup-all { font-family: 'Josefin Sans',sans-serif; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: #C9A84C; text-decoration: none; }
+    .show-lineup + .hero { min-height: auto; padding-top: 3.5rem; }
+    .lineup-list { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .85rem; list-style: none; }
+    .show-lineup[hidden], .show-lineup [hidden] { display: none !important; }
+    .lineup-list li { min-width: 0; }
+    .lineup-link { height: 100%; display: flex; flex-direction: column; gap: .65rem; padding: 1rem; border: 1px solid rgba(201,168,76,.28); background: rgba(201,168,76,.05); color: #F2EBD9; text-decoration: none; transition: border-color .2s,background .2s; overflow-wrap: anywhere; }
+    .lineup-link:hover, .lineup-all:hover { border-color: #E8C97A; color: #E8C97A; }
+    .lineup-link:hover { background: rgba(201,168,76,.11); }
+    .lineup-link:focus-visible, .lineup-all:focus-visible { outline: 2px solid #E8C97A; outline-offset: 3px; }
+    .lineup-date { display: flex; align-items: baseline; gap: .4rem; font-family: 'Playfair Display',Georgia,serif; color: #E8C97A; line-height: 1; }
+    .lineup-date span { font-family: 'Josefin Sans',sans-serif; font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; }
+    .lineup-date strong { font-size: 2rem; font-weight: 700; }
+    .lineup-info { display: flex; flex-direction: column; gap: .35rem; flex: 1; min-width: 0; }
+    .lineup-name { font-family: 'Playfair Display',Georgia,serif; font-size: 1.1rem; line-height: 1.25; }
+    .lineup-venue { font-family: 'Cormorant Garamond',Georgia,serif; font-size: 1rem; line-height: 1.2; color: rgba(242,235,217,.72); }
+    .lineup-go { font-family: 'Josefin Sans',sans-serif; font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: #C9A84C; }
+    @media (min-width: 701px) and (max-width: 1000px) {
+      .lineup-link { padding: .75rem .6rem; }
+      .lineup-name { font-size: .95rem; }
+    }
+    @media (max-width: 700px) {
+      .show-lineup { padding: 6rem .85rem 1.25rem; }
+      .lineup-head { margin-bottom: .85rem; gap: .4rem; }
+      .lineup-list { grid-template-columns: minmax(0,1fr); gap: .45rem; }
+      .lineup-link { display: grid; grid-template-columns: 3rem minmax(0,1fr) auto; align-items: center; gap: .65rem; padding: .55rem .7rem; }
+      .lineup-date { flex-direction: column; align-items: center; gap: .1rem; border-right: 1px solid rgba(201,168,76,.25); padding-right: .45rem; }
+      .lineup-date span { font-size: .6rem; letter-spacing: .1em; }
+      .lineup-date strong { font-size: 1.5rem; }
+      .lineup-info { gap: .12rem; }
+      .lineup-name { font-size: 1rem; }
+      .lineup-venue { font-size: .9rem; }
+      .lineup-go { max-width: 4.2rem; text-align: right; font-size: .55rem; letter-spacing: .04em; line-height: 1.4; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lineup-link { transition: none; }
+    }
+
   </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-44EFYPV9FH"></script>
@@ -465,8 +508,11 @@
     /* ---------------- CURTAIN_CONFIG: edit here ---------------- */
     var CURTAIN_CONFIG = {
       enabled: true,                                   // false = turn the curtain off
-      title: "Holly Jolly Homicide",                   // big line (e.g. "Merry Murder")
-      subtitle: "The Christmas Season at Sleuth Society", // small line ("" to hide)
+      title: "Happy New Year from Sleuth Society",     // big line
+      subtitle: "",                                    // small line ("" to hide)
+      seasonalEnds: "2027-01-16T00:00:00-08:00",       // Jan 16, 2027, midnight Pacific
+      fallbackTitle: "Everyone Is a Suspect",
+      fallbackSubtitle: "",
       music: true,                                     // false = no Vivaldi when visitors tap
       holdMs: 1200,                                    // how long the title shows before opening
       openMs: 1500,                                    // how long the curtains take to open
@@ -476,8 +522,14 @@
     (function () {
       var C = CURTAIN_CONFIG, KEY = 'ssc-curtain-seen';
       if (!C || !C.enabled) return;
+      var newYear = Date.now() < Date.parse(C.seasonalEnds);
+      if (!newYear) {
+        C.title = C.fallbackTitle;
+        C.subtitle = C.fallbackSubtitle;
+        C.music = false;
+      }
       try { if (C.oncePerSession && sessionStorage.getItem(KEY)) return; } catch (e) {}
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       try { if (C.oncePerSession) sessionStorage.setItem(KEY, '1'); } catch (e) {}
 
       var NOISE = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
@@ -534,11 +586,12 @@
         '@keyframes ssc-pull-l{0%{transform:none}30%{transform:translateX(-6%) scaleX(.86) skewY(.7deg)}60%{transform:translateX(-30%) scaleX(.5) skewY(-.4deg)}100%{transform:translateX(-105%) scaleX(.22) skewY(0)}}',
         '@keyframes ssc-pull-r{0%{transform:none}30%{transform:translateX(6%) scaleX(.86) skewY(-.7deg)}60%{transform:translateX(30%) scaleX(.5) skewY(.4deg)}100%{transform:translateX(105%) scaleX(.22) skewY(0)}}',
         '@keyframes ssc-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}',
-        /* glitter: a light shower of gold sparkles as the curtains part */
-        '.ssc-glitter{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;z-index:4;pointer-events:none;',
-        ' background:radial-gradient(circle,#fff6d5 0,#e8c97a 35%,rgba(201,168,76,0) 70%);box-shadow:0 0 6px rgba(232,201,122,.8);opacity:0;',
-        ' animation:ssc-fall var(--d) cubic-bezier(.3,.2,.6,1) var(--w) forwards}',
-        '@keyframes ssc-fall{0%{opacity:0;transform:translate3d(0,0,0) scale(.6)}12%{opacity:1}55%{opacity:.9;transform:translate3d(var(--x),55vh,0) scale(1)}100%{opacity:0;transform:translate3d(calc(var(--x) * 1.6),100vh,0) scale(.4)}}'
+        /* gold fireworks */
+        '.ssc-fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;transition:opacity .5s .2s ease}',
+        '.ssc-newyear .ssc-title{z-index:4}',
+        '.ssc-newyear .ssc-main{max-width:15ch;font-size:clamp(2.35rem,8.5vw,5.4rem);text-wrap:balance}',
+        '.ssc-open .ssc-fireworks{opacity:0}',
+        '.ssc-static,.ssc-static *,.ssc-static *::before,.ssc-static *::after{animation:none!important;transition:none!important}'
       ].join('\n');
       var style = document.createElement('style');
       style.textContent = css;
@@ -546,11 +599,11 @@
 
       function esc(s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
       var el = document.createElement('div');
-      el.className = 'ssc-curtain';
+      el.className = 'ssc-curtain' + (newYear ? ' ssc-newyear' : '') + (reduced ? ' ssc-static' : '');
       el.setAttribute('aria-hidden', 'true');
       el.style.setProperty('--ssc-open', (C.openMs || 1500) + 'ms');
       el.innerHTML = '<div class="ssc-panel ssc-left"><div class="ssc-img"></div></div><div class="ssc-panel ssc-right"><div class="ssc-img"></div></div><div class="ssc-valance"></div>'
-        + '<div class="ssc-title"><div class="ssc-eyebrow">Sleuth Society Co. Presents</div><div class="ssc-main">' + esc(C.title) + '</div>'
+        + '<div class="ssc-title">' + (newYear ? '' : '<div class="ssc-eyebrow">Sleuth Society Co. Presents</div>') + '<div class="ssc-main">' + esc(C.title) + '</div>'
         + (C.subtitle ? '<div class="ssc-rule"></div><div class="ssc-sub">' + esc(C.subtitle) + '</div>' : '')
         + '</div><div class="ssc-skip">Tap to enter' + (C.music ? ' &#9834;' : '') + '</div>';
       document.body.insertBefore(el, document.body.firstChild);
@@ -577,6 +630,7 @@
         ps.onload = usePhotos;
         document.head.appendChild(ps);
       }
+      if (newYear) fireworks();
 
       /* ---- music: Web Audio, unlocked by the tap, clip loaded only after the tap ---- */
       var musicStarted = false;
@@ -617,32 +671,96 @@
         document.head.appendChild(s);
       }
 
-      function glitter() {
-        var n = window.innerWidth < 600 ? 22 : 40, frag = document.createDocumentFragment();
-        for (var i = 0; i < n; i++) {
-          var g = document.createElement('i');
-          g.className = 'ssc-glitter';
-          g.style.left = (Math.random() * 100) + '%';
-          g.style.setProperty('--s', (2 + Math.random() * 4).toFixed(1) + 'px');
-          g.style.setProperty('--x', ((Math.random() - 0.5) * 80).toFixed(0) + 'px');
-          g.style.setProperty('--d', (0.9 + Math.random() * 0.5).toFixed(2) + 's');
-          g.style.setProperty('--w', (Math.random() * 0.3).toFixed(2) + 's');
-          frag.appendChild(g);
+      var fwFrame = 0, fwStopped = false;
+      function fireworks() {
+        var cv = document.createElement('canvas');
+        cv.className = 'ssc-fireworks';
+        cv.setAttribute('aria-hidden', 'true');
+        el.insertBefore(cv, el.querySelector('.ssc-title'));
+        var ctx = cv.getContext('2d');
+        if (!ctx) return;
+        var w = window.innerWidth, h = window.innerHeight;
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var mobile = w < 600;
+        var spots = mobile
+          ? [[.25,.22,0],[.76,.18,180],[.20,.76,360],[.79,.72,520],[.53,.84,700]]
+          : [[.19,.29,0],[.81,.27,160],[.50,.16,300],[.28,.75,460],[.73,.73,620]];
+        var colors = ['#f6e3a6','#e8c97a','#d4af50','#fff3cc'];
+        var bursts = spots.map(function (s, bi) {
+          var parts = [], n = mobile ? 26 : 36;
+          for (var i = 0; i < n; i++) {
+            parts.push({a: i / n * Math.PI * 2 + bi * .4, v: .72 + Math.random() * .28});
+          }
+          return {x:s[0]*w, y:s[1]*h, delay:s[2], r:(mobile ? Math.min(w*.20, 85) : Math.min(w*.105, h*.17, 145))*(bi===2 && mobile ? .8 : 1), parts:parts};
+        });
+        var start = null;
+        function draw(now) {
+          if (start === null) start = now;
+          var time = now - start, active = false;
+          ctx.clearRect(0, 0, w, h);
+          bursts.forEach(function (bu, bi) {
+            var q = reduced ? .32 : (time - bu.delay) / 1500;
+            if (q < 0) { active = true; return; }
+            if (q >= 1) return;
+            active = true;
+            var e = 1 - Math.pow(1-q, 3);
+            var tail = Math.max(0, e - (reduced ? .4 : .16 * (1-q)));
+            var alpha = q < .1 ? q/.1 : Math.pow(1-q, 1.15);
+            ctx.globalAlpha = Math.min(1, alpha * 1.35);
+            ctx.strokeStyle = colors[bi % colors.length];
+            ctx.fillStyle = colors[bi % colors.length];
+            ctx.lineWidth = mobile ? 1.8 : 2;
+            ctx.lineCap = 'round';
+            if (q < .28) {
+              var gr = bu.r * (.3 + q*2);
+              var glow = ctx.createRadialGradient(bu.x,bu.y,0,bu.x,bu.y,gr);
+              glow.addColorStop(0,'rgba(246,227,166,.28)');
+              glow.addColorStop(1,'rgba(246,227,166,0)');
+              ctx.fillStyle = glow;
+              ctx.fillRect(bu.x-gr,bu.y-gr,gr*2,gr*2);
+              ctx.fillStyle = colors[bi % colors.length];
+            }
+            bu.parts.forEach(function (pt) {
+              var dx = Math.cos(pt.a)*bu.r*pt.v, dy = Math.sin(pt.a)*bu.r*pt.v;
+              var drop = 18*q*q;
+              var x = bu.x + dx*e, y = bu.y + dy*e + drop;
+              ctx.beginPath();
+              ctx.moveTo(bu.x + dx*tail, bu.y + dy*tail + drop*.7);
+              ctx.lineTo(x,y);
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(x,y,mobile ? 1.1 : 1.4,0,Math.PI*2);
+              ctx.fill();
+            });
+          });
+          ctx.globalAlpha = 1;
+          if (active && !reduced && !fwStopped) fwFrame = requestAnimationFrame(draw);
+          else fwFrame = 0;
         }
-        el.appendChild(frag);
+        draw(window.performance && performance.now ? performance.now() : Date.now());
       }
 
       var opened = false, holdTimer;
       function cleanup() {
+        fwStopped = true;
+        if (fwFrame) cancelAnimationFrame(fwFrame);
         if (el.parentNode) el.parentNode.removeChild(el);
         document.removeEventListener('keydown', onKey);
       }
       function open(fast) {
         if (opened) return; opened = true;
         clearTimeout(holdTimer);
+        if (reduced) { cleanup(); return; }
         var ms = fast ? Math.min(700, C.openMs || 1500) : (C.openMs || 1500);
         el.style.setProperty('--ssc-open', ms + 'ms');
-        if (!fast) glitter();
+        if (fast) {
+          fwStopped = true;
+          if (fwFrame) cancelAnimationFrame(fwFrame);
+          var fwCanvas = el.querySelector('.ssc-fireworks');
+          if (fwCanvas) fwCanvas.remove();
+        }
         requestAnimationFrame(function () { el.classList.add('ssc-open'); });
         setTimeout(cleanup, ms + 250);   // safety removal (also clears the glitter)
       }
@@ -678,6 +796,202 @@
     </ul>
     <a href="work-with-us.html" class="nav-wwu">Work With Us</a>
   </nav>
+
+  <!-- Upcoming lineup: initial list from upcoming-events.html; refreshed from that page after load. -->
+  <section class="show-lineup" id="show-lineup" aria-labelledby="show-lineup-title">
+    <div class="container">
+      <div class="lineup-head">
+        <h2 id="show-lineup-title">Upcoming Shows in 2027</h2>
+        <a href="/upcoming-events.html" class="lineup-all">All Upcoming Shows &#8594;</a>
+      </div>
+      <ul class="lineup-list" id="show-lineup-list">
+        <li data-show="thompson-brewery-2027-01-10" data-end="1799629200000">
+          <a class="lineup-link" href="https://www.eventbrite.com/e/murder-mystery-at-thompson-brewing-co-ales-alibis-tickets-2006674712082" target="_blank" rel="noopener">
+            <span class="lineup-date"><span>Jan</span><strong>10</strong></span>
+            <span class="lineup-info"><span class="lineup-name">Ales &amp; Alibis</span><span class="lineup-venue">Thompson Brewing Co. &#183; Riverside</span></span>
+            <span class="lineup-go">Buy Tickets &#8594;</span>
+          </a>
+        </li>
+        <li data-show="thompson-brewery-2027-02-07" data-end="1802048400000">
+          <a class="lineup-link" href="/upcoming-events.html#thompson-brewery-2027-02-07">
+            <span class="lineup-date"><span>Feb</span><strong>7</strong></span>
+            <span class="lineup-info"><span class="lineup-name">To My Dearest Departed</span><span class="lineup-venue">Thompson Brewing Co. &#183; Riverside</span></span>
+            <span class="lineup-go">Event Details &#8594;</span>
+          </a>
+        </li>
+        <li data-show="redondo-beach-2027-03-13" data-end="1805002200000">
+          <a class="lineup-link" href="/redondo-beach-masquerade-murder-mystery.html">
+            <span class="lineup-date"><span>Mar</span><strong>13</strong></span>
+            <span class="lineup-info"><span class="lineup-name">All the Pretty Liars</span><span class="lineup-venue">Redondo Beach Historic Library &#183; Redondo Beach</span></span>
+            <span class="lineup-go">Event Details &#8594;</span>
+          </a>
+        </li>
+        <li data-show="all-the-pretty-liars-2027-03-19" data-end="1805509800000">
+          <a class="lineup-link" href="/new-orleans-masquerade-murder-mystery.html">
+            <span class="lineup-date"><span>Mar</span><strong>19</strong></span>
+            <span class="lineup-info"><span class="lineup-name">All the Pretty Liars</span><span class="lineup-venue">Bourbon Orleans Hotel &#183; New Orleans</span></span>
+            <span class="lineup-go">Event Details &#8594;</span>
+          </a>
+        </li>
+        <li data-show="jade-lotus-2027-04-17" data-end="1808020800000">
+          <a class="lineup-link" href="/murder-at-the-jade-lotus.html">
+            <span class="lineup-date"><span>Apr</span><strong>17</strong></span>
+            <span class="lineup-info"><span class="lineup-name">Murder at the Jade Lotus</span><span class="lineup-venue">Cafe Wang Chinese Fusion &amp; Bar &#183; La Verne</span></span>
+            <span class="lineup-go">Event Details &#8594;</span>
+          </a>
+        </li>
+        <li data-show="orfila-vineyards-2027-05-14" data-end="1810351800000" hidden>
+          <a class="lineup-link" href="https://www.eventbrite.com/e/a-little-party-never-killed-nobody-murder-mystery-at-orfila-vineyards-tickets-2007036851250" target="_blank" rel="noopener">
+            <span class="lineup-date"><span>May</span><strong>14</strong></span>
+            <span class="lineup-info"><span class="lineup-name">A Little Party Never Killed Nobody</span><span class="lineup-venue">Orfila Vineyards &amp; Winery &#183; Escondido</span></span>
+            <span class="lineup-go">Buy Tickets &#8594;</span>
+          </a>
+        </li>
+        <li data-show="serpent-valley-2027-05-29" data-end="1811649600000" hidden>
+          <a class="lineup-link" href="/upcoming-events.html#serpent-valley-2027-05-29">
+            <span class="lineup-date"><span>May</span><strong>29</strong></span>
+            <span class="lineup-info"><span class="lineup-name">Serpent Valley</span><span class="lineup-venue">Japanese Friendship Garden &amp; Museum &#183; San Diego</span></span>
+            <span class="lineup-go">Event Details &#8594;</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var section = document.getElementById('show-lineup');
+      if (!section) return;
+      var list = document.getElementById('show-lineup-list');
+      var heading = document.getElementById('show-lineup-title');
+      var expiry = Date.parse('2027-01-16T00:00:00-08:00');
+
+      function filter() {
+        var now = Date.now(), count = 0;
+        heading.textContent = now < expiry ? 'Upcoming Shows in 2027' : 'Upcoming Shows';
+        Array.prototype.forEach.call(list.children, function (li) {
+          var end = Number(li.getAttribute('data-end'));
+          var show = end >= now && count < 5;
+          li.hidden = !show;
+          if (show) count++;
+        });
+        section.hidden = count === 0;
+      }
+      filter();
+
+      function make(tag, cls, text) {
+        var n = document.createElement(tag);
+        n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+      function safe(value) {
+        try {
+          var url = new URL(value, location.href);
+          if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
+          if (url.hostname === 'sleuthsocietycompany.com' || url.origin === location.origin)
+            return url.pathname + url.search + url.hash;
+          return url.href;
+        } catch (e) { return ''; }
+      }
+      function stamp(value, isEnd) {
+        if (!value) return NaN;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+          var probe = new Date(value + 'T12:00:00Z');
+          var parts = new Intl.DateTimeFormat('en-US', {timeZone:'America/Los_Angeles', timeZoneName:'shortOffset'}).formatToParts(probe);
+          var zone = parts.filter(function (p) { return p.type === 'timeZoneName'; })[0];
+          var match = zone && zone.value.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+          var offset = match ? match[1] + ('0'+match[2]).slice(-2) + ':' + (match[3] || '00') : '-08:00';
+          return Date.parse(value + (isEnd ? 'T23:59:59' : 'T00:00:00') + offset);
+        }
+        return Date.parse(value);
+      }
+      function refresh() {
+        if (!window.fetch || !window.DOMParser) return;
+        var connection = navigator.connection;
+        if (connection && connection.saveData) return;
+        fetch('/upcoming-events.html').then(function (r) {
+          if (!r.ok) throw new Error('Upcoming events unavailable');
+          return r.text();
+        }).then(function (text) {
+          var doc = new DOMParser().parseFromString(text, 'text/html');
+          var events = [];
+          function collect(o) {
+            if (!o) return;
+            if (Array.isArray(o)) { o.forEach(collect); return; }
+            if (o['@type'] === 'Event') events.push(o);
+            if (o['@graph']) collect(o['@graph']);
+          }
+          Array.prototype.forEach.call(doc.querySelectorAll('script[type="application/ld+json"]'), function (s) {
+            try { collect(JSON.parse(s.textContent)); } catch (e) {}
+          });
+          if (!events.length) return;
+          var frag = document.createDocumentFragment(), seen = {};
+          var sorted = events.map(function (e) { return {e:e, start:stamp(e.startDate,false)}; })
+            .filter(function (x) { return isFinite(x.start); })
+            .sort(function (a,b) { return a.start-b.start; });
+          sorted.forEach(function (x) {
+            var e = x.e;
+            var id = (e['@id'] || '').split('#')[1] || '';
+            var article = id ? doc.getElementById(id) : null;
+            if (!article || !article.matches('article.ev')) return;
+            if (seen[id]) return;
+            seen[id] = true;
+            var end = e.endDate ? stamp(e.endDate,true) : stamp(String(e.startDate).slice(0,10),true);
+            if (!isFinite(end) || end < Date.now()) return;
+            var h3 = article.querySelector('h3');
+            var title = h3 ? h3.textContent.trim() : String(e.name || '').split(':')[0];
+            var href = safe(e.url || ('/upcoming-events.html#' + id));
+            var offers = Array.isArray(e.offers) ? e.offers[0] : e.offers;
+            if (href.indexOf('/upcoming-events.html#') === 0 && offers && offers.url) href = safe(offers.url) || href;
+            if (!href || !title) return;
+            var loc = e.location || {}, addr = loc.address || {};
+            var venue = loc.name || '';
+            if (venue === 'Bourbon Orleans Hotel, Orleans Ballroom') venue = 'Bourbon Orleans Hotel';
+            var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            var date = String(e.startDate).slice(0,10).split('-');
+            var li = make('li','');
+            li.setAttribute('data-show',id);
+            li.setAttribute('data-end',String(end));
+            var a = make('a','lineup-link');
+            a.href = href;
+            var external = /^https?:/.test(href);
+            if (external) { a.target = '_blank'; a.rel = 'noopener'; }
+            var d = make('span','lineup-date');
+            d.appendChild(make('span','',months[Number(date[1])-1]));
+            d.appendChild(make('strong','',String(Number(date[2]))));
+            var info = make('span','lineup-info');
+            info.appendChild(make('span','lineup-name',title));
+            info.appendChild(make('span','lineup-venue',[venue,addr.addressLocality].filter(Boolean).join(' \u00b7 ')));
+            a.appendChild(d); a.appendChild(info);
+            a.appendChild(make('span','lineup-go',(external ? 'Buy Tickets' : 'Event Details') + ' \u2192'));
+            li.appendChild(a);
+            frag.appendChild(li);
+          });
+          if (!frag.children.length) return;
+          var signature = function (parent) {
+            return Array.prototype.map.call(parent.children,function(li){
+              return li.getAttribute('data-show')+'|'+li.getAttribute('data-end')+'|'+li.querySelector('a').getAttribute('href').replace(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/,'')+'|'+li.textContent.replace(/\s+/g,' ').trim();
+            }).join('\n');
+          };
+          if (signature(list) !== signature(frag)) {
+            while (list.firstChild) list.removeChild(list.firstChild);
+            list.appendChild(frag);
+          }
+          filter();
+        }).catch(function () {});
+      }
+      function later() {
+        if (window.requestIdleCallback) window.requestIdleCallback(refresh,{timeout:2500});
+        else setTimeout(refresh,1200);
+      }
+      if (document.readyState === 'complete') later();
+      else window.addEventListener('load',later,{once:true});
+      var remaining = expiry - Date.now();
+      if (remaining > 0 && remaining < 2147483647) setTimeout(filter,remaining+50);
+      document.addEventListener('visibilitychange',function(){ if (!document.hidden) filter(); });
+    })();
+  </script>
 
   <section class="hero">
     <p class="hero-eyebrow">Solve Your Next Party</p>
