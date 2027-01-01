@@ -1,0 +1,51 @@
+name: Decode private party images
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/decode-private-party-images.yml'
+      - 'images/private-party-images.tar.b64'
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and commit images
+        run: |
+          set -euo pipefail
+          python3 - << 'PY'
+          import base64, io, pathlib, tarfile
+          src = pathlib.Path("images/private-party-images.tar.b64")
+          expected = {"party-actor-in-costume-480.webp", "party-actor-in-costume.webp", "party-actor-reading-clue-480.webp", "party-actor-reading-clue.webp", "party-cast-in-costume-720.webp", "party-cast-in-costume.webp", "party-character-dossiers-600.webp", "party-character-dossiers.webp", "party-guest-character-card-480.webp", "party-guest-character-card.webp", "party-guests-mingling-480.webp", "party-guests-mingling.webp", "party-last-dance-winners-600.webp", "party-last-dance-winners.webp", "party-performer-with-poster-480.webp", "party-performer-with-poster.webp", "private-party-og.jpg"}
+          dest = pathlib.Path("images/private-party")
+          dest.mkdir(parents=True, exist_ok=True)
+          seen = set()
+          with tarfile.open(fileobj=io.BytesIO(base64.b64decode(src.read_bytes())), mode="r") as tar:
+              for m in tar.getmembers():
+                  if m.isdir():
+                      if m.name.rstrip("/") not in {"images", "images/private-party"}:
+                          raise SystemExit("unexpected directory " + m.name)
+                      continue
+                  p = pathlib.PurePosixPath(m.name)
+                  if not m.isfile() or p.parent.as_posix() != "images/private-party" or p.name not in expected:
+                      raise SystemExit("unexpected archive entry " + m.name)
+                  data = tar.extractfile(m).read()
+                  if p.name.endswith(".jpg") and not data.startswith(b"\xff\xd8\xff"):
+                      raise SystemExit("not a JPEG")
+                  if p.name.endswith(".webp") and not (data.startswith(b"RIFF") and data[8:12] == b"WEBP"):
+                      raise SystemExit("not a WebP")
+                  (dest / p.name).write_bytes(data)
+                  seen.add(p.name)
+          if seen != expected:
+              raise SystemExit("archive contents mismatch")
+          PY
+          rm -f images/private-party-images.tar.b64 .github/workflows/decode-private-party-images.yml
+          git config user.name "sleuthsocietycompany-bot"
+          git config user.email "sleuthsocietycompany@gmail.com"
+          git add -A images/private-party images/private-party-images.tar.b64 .github/workflows/decode-private-party-images.yml
+          git commit -m "Store private party page photos as images"
+          git pull --rebase origin main
+          git push origin HEAD:main
